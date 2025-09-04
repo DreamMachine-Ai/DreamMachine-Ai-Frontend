@@ -1,0 +1,89 @@
+"Build a fully functional, multi-page React.js website for DreamMachine-Ai.com using Tailwind CSS. The website must include the following pages:
+
+Homepage:
+
+Hero section with title: 'Transform Your Script Into Storyboards Instantly'
+
+Subtext: 'AI generates visual storyboards and rough animations directly from your script to bring your ideas to life.'
+
+Animated elements showing script lines transforming into storyboard frames or rough animation previews
+
+CTA buttons: 'Generate Storyboard Now' and 'See How It Works'
+
+Feature highlights and interactive preview carousel
+
+Smooth, professional animations (e.g., fade-ins, slides, morphing elements) throughout the hero and feature sections
+
+Features Page:
+
+List of features with icons and descriptions: AI-Powered Script-to-Storyboard Conversion, Rough Animation Generation, Multiple Art Styles & Visual Templates, Export Options (PDF, GIF, MP4), Collaboration & Team Review Tools, Script Editing & Version History
+
+Hover animations and responsive cards
+
+Include professional entrance animations for cards (e.g., staggered fade-in, scale-up, or slide-up effects)
+
+How It Works Page:
+
+Step-by-step interactive process: Upload/Type Script → AI Converts Script → Rough Animation Preview → Export, Share, or Iterate
+
+Animated timeline and storyboard frame previews
+
+Professional animations for steps (e.g., progress bar fills, step transitions, animated icons)
+
+Plans & Pricing Page:
+
+Pricing tiers: Free Trial, Pro Plan, Enterprise Plan
+
+Side-by-side feature comparison table with badges or colors to highlight differences
+
+Smooth animation effects when hovering over plans or switching between tiers
+
+About & Contact Page:
+
+Mission statement: 'Accelerating creative production with AI-driven visualization'
+
+Team and advisor profiles with photos and subtle professional animations (e.g., fade-in, slide-up, or zoom)
+
+Contact form and embedded chatbot placeholder
+
+Demo or consultation scheduler with animated transitions
+
+Design & Style Requirements:
+
+Theme: Creative AI / animation & filmmaking tech
+
+Colors: Midnight purple (#2E0B3B), neon orange (#FF6F3C), white accents
+
+Fonts: Manrope and Satoshi
+
+Smooth transitions, hover effects, and Tailwind animations
+
+Include placeholders for AI-generated storyboard sketches and rough animation previews
+
+Ensure professional, high-quality animations throughout pages, using tools like Framer Motion or Tailwind CSS transitions
+
+Technical Requirements:
+
+Use React.js functional components
+
+Tailwind CSS for styling
+
+Mobile-first responsive design
+
+React Router for navigation between pages
+
+Reusable components: Navbar, Footer, Buttons, Cards, Pricing Table
+
+Clean, modular, and well-commented code
+
+Optional Enhancements:
+
+Light/dark mode toggle
+
+Scroll-based animations
+
+Animated hero section (e.g., morphing elements, fade-ins, slides)
+
+Carousel for storyboard frames with smooth transitions
+
+Generate the full React.js project structure with all pages, components, Tailwind CSS styling, and professional animations included, ready to run immediately."
