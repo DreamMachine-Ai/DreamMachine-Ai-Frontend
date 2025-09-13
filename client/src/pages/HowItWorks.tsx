@@ -69,22 +69,22 @@ export default function HowItWorks() {
           <h4 className="font-semibold text-accent mb-4">Generated Storyboard Preview</h4>
           <div className="grid grid-cols-2 gap-4 mb-4">
             <img 
-              src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200" 
+              src="./images/generated storyboard preview.png" 
               alt="Coffee shop scene" 
               className="rounded-lg" 
             />
             <img 
-              src="https://images.unsplash.com/photo-1525253013412-55c1a69a5738?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200" 
+              src="./images/generated storyboard preview (2).png" 
               alt="Woman working on laptop" 
               className="rounded-lg" 
             />
             <img 
-              src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200" 
+              src="./images/generated storyboard preview (3).png"
               alt="Cafe door entrance" 
               className="rounded-lg" 
             />
             <img 
-              src="https://images.unsplash.com/photo-1525253013412-55c1a69a5738?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200" 
+              src="./images/generated storyboard preview (4).png"
               alt="Woman looking up" 
               className="rounded-lg" 
             />
@@ -112,7 +112,7 @@ export default function HowItWorks() {
                 </div>
                 <span>High-Resolution PDF</span>
               </div>
-              <button className="text-accent hover:underline text-sm">Download</button>
+              {/* <button className="text-accent hover:underline text-sm">Download</button> */}
             </div>
             <div className="flex items-center justify-between p-3 bg-secondary rounded-lg">
               <div className="flex items-center">
@@ -121,14 +121,14 @@ export default function HowItWorks() {
                 </div>
                 <span>Animated MP4</span>
               </div>
-              <button className="text-accent hover:underline text-sm">Download</button>
+              {/* <button className="text-accent hover:underline text-sm">Download</button> */}
             </div>
             <div className="flex items-center justify-between p-3 bg-secondary rounded-lg">
               <div className="flex items-center">
                 <Users className="text-green-400 mr-3" size={24} />
                 <span>Share with Team</span>
               </div>
-              <button className="text-accent hover:underline text-sm">Share</button>
+              {/* <button className="text-accent hover:underline text-sm">Share</button> */}
             </div>
           </div>
         </div>
@@ -213,26 +213,26 @@ export default function HowItWorks() {
             transition={{ duration: 0.6 }}
             className="text-center mt-20"
           >
-            <div className="glass-card rounded-xl p-12 max-w-4xl mx-auto">
+            <div className="glass-card rounded-xl p-12 max-w-4xl mx-auto" style={{ backgroundImage: "url('./images/ready to see your script.png')" }}>
               <h2 className="font-manrope font-bold text-3xl mb-6">Ready to See Your Script Come to Life?</h2>
               <p className="text-xl text-muted-foreground mb-8">
                 Start your free trial and transform your first script in minutes.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <AnimatedButton
+                <a href="/about"><AnimatedButton
                   variant="accent"
                   className="px-8 py-4 text-lg neon-glow"
                   data-testid="button-start-free-trial"
                 >
                   Start Free Trial
-                </AnimatedButton>
-                <AnimatedButton
+                </AnimatedButton></a>
+                {/* <AnimatedButton
                   variant="outline"
                   className="px-8 py-4 text-lg"
                   data-testid="button-watch-demo"
                 >
                   Watch Demo
-                </AnimatedButton>
+                </AnimatedButton> */}
               </div>
             </div>
           </motion.div>

@@ -1,78 +1,78 @@
-import { Brain, Twitter, Linkedin, Youtube, Github } from "lucide-react";
+import { Brain, Twitter, Linkedin, Youtube, Github, Facebook } from "lucide-react";
 import { Link } from "wouter";
 
 export default function Footer() {
-  const productLinks = [
+  const Links = [
     { label: "Features", href: "/features" },
     { label: "Pricing", href: "/pricing" },
-    { label: "API", href: "#" },
-    { label: "Integrations", href: "#" },
-    { label: "Changelog", href: "#" },
+    { label: "How-It-Works", href: "/how-it-works" },
+    { label: "About", href: "/about" },
   ];
 
-  const companyLinks = [
-    { label: "About", href: "/about" },
-    { label: "Blog", href: "#" },
-    { label: "Careers", href: "#" },
-    { label: "Press", href: "#" },
-    { label: "Contact", href: "/about" },
+  const Explore = [
+    { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Terms and condition", href: "/terms" },
+    // { label: "Careers", href: "#" },
+    // { label: "Press", href: "#" },
+    // { label: "Contact", href: "/about" },
   ];
 
   return (
-    <footer className="bg-primary py-16 border-t border-border">
+    <footer className="bg-primary py-8 border-t border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid md:grid-cols-4 gap-8 mb-12">
+        <div className="grid md:grid-cols-4  mb-12">
           {/* Company Info */}
           <div className="md:col-span-2">
-            <div className="flex items-center space-x-2 mb-6">
-              <div className="w-8 h-8 bg-accent rounded-lg flex items-center justify-center">
-                <Brain className="text-accent-foreground text-lg" />
-              </div>
-              <span className="font-manrope font-bold text-xl gradient-text">
-                DreamMachine AI
-              </span>
-            </div>
+            <div className="flex items-center mb-6">
+              <img src="./images/logo.png" alt="DreamMachine AI Logo" className="h-32 w-44" />
+            </div> 
             <p className="text-muted-foreground mb-6 max-w-md">
               Transforming scripts into visual storyboards with the power of artificial intelligence. 
               Accelerate your creative workflow and bring your stories to life.
             </p>
             <div className="flex space-x-4">
               <a 
-                href="#" 
+                href="https://twitter.com/" 
                 className="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center hover:bg-accent transition-colors"
                 data-testid="social-twitter"
+                target="_blank" rel="noopener noreferrer"
               >
                 <Twitter className="text-foreground w-5 h-5" />
               </a>
               <a 
-                href="#" 
+                href="https://www.linkedin.com/company/dream-machine-ai" 
                 className="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center hover:bg-accent transition-colors"
                 data-testid="social-linkedin"
+                target="_blank" rel="noopener noreferrer"
               >
                 <Linkedin className="text-foreground w-5 h-5" />
               </a>
               <a 
-                href="#" 
+                href="https://www.youtube.com/@DMachineAI" 
                 className="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center hover:bg-accent transition-colors"
                 data-testid="social-youtube"
+                target="_blank" rel="noopener noreferrer"
               >
                 <Youtube className="text-foreground w-5 h-5" />
               </a>
               <a 
-                href="#" 
+                href="https://www.facebook.com/dreamachineAI" 
                 className="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center hover:bg-accent transition-colors"
-                data-testid="social-github"
+                data-testid="social-facebook"
+                target="_blank" rel="noopener noreferrer"
               >
-                <Github className="text-foreground w-5 h-5" />
+                <Facebook className="text-foreground w-5 h-5" />
               </a>
+              <a href="https://www.pinterest.com/DreamMachineAI/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center hover:bg-accent transition-colors"><img src="./images/41.png" alt="Pinterest" className="text-foreground w-8 h-8" /></a>
+              <a href="https://www.f6s.com/dream-machine-ai" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center hover:bg-accent transition-colors"><img src="./images/39.png" alt="F6S" className="text-foreground w-8 h-8" /></a>
+              <a href="https://www.crunchbase.com/organization/dream-machine-ai" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center hover:bg-accent transition-colors"><img src="./images/40.png" alt="Crunchbase" className="text-foreground w-8 h-8" /></a>
             </div>
           </div>
-
           {/* Product Links */}
-          <div>
-            <h3 className="font-manrope font-semibold text-lg mb-4">Product</h3>
+          <div className="mt-16">
+            <h3 className="font-manrope font-semibold text-lg mb-4">Links</h3>
             <ul className="space-y-2">
-              {productLinks.map((link) => (
+              {Links.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
@@ -85,12 +85,11 @@ export default function Footer() {
               ))}
             </ul>
           </div>
-
           {/* Company Links */}
-          <div>
-            <h3 className="font-manrope font-semibold text-lg mb-4">Company</h3>
+          <div className="mt-16">
+            <h3 className="font-manrope font-semibold text-lg mb-4">Explore</h3>
             <ul className="space-y-2">
-              {companyLinks.map((link) => (
+              {Explore.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
@@ -104,34 +103,10 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-
         <div className="border-t border-border pt-8 flex flex-col md:flex-row justify-between items-center">
           <p className="text-muted-foreground text-sm mb-4 md:mb-0">
             © 2024 DreamMachine AI. All rights reserved.
           </p>
-          <div className="flex space-x-6 text-sm">
-            <a 
-              href="#" 
-              className="text-muted-foreground hover:text-accent transition-colors"
-              data-testid="footer-privacy"
-            >
-              Privacy Policy
-            </a>
-            <a 
-              href="#" 
-              className="text-muted-foreground hover:text-accent transition-colors"
-              data-testid="footer-terms"
-            >
-              Terms of Service
-            </a>
-            <a 
-              href="#" 
-              className="text-muted-foreground hover:text-accent transition-colors"
-              data-testid="footer-cookies"
-            >
-              Cookie Policy
-            </a>
-          </div>
         </div>
       </div>
     </footer>

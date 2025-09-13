@@ -1,9 +1,8 @@
 import { motion } from "framer-motion";
-import { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface FeatureCardProps {
-  icon: LucideIcon;
+  icon: string; // image path
   title: string;
   description: string;
   features: string[];
@@ -12,7 +11,7 @@ interface FeatureCardProps {
 }
 
 export default function FeatureCard({ 
-  icon: Icon, 
+  icon, 
   title, 
   description, 
   features, 
@@ -29,8 +28,8 @@ export default function FeatureCard({
       className={cn("glass-card rounded-xl p-8 hover:neon-glow transition-all duration-300", className)}
       data-testid={`feature-card-${title.toLowerCase().replace(/\s+/g, '-')}`}
     >
-      <div className="w-16 h-16 bg-accent rounded-xl flex items-center justify-center mb-6">
-        <Icon className="text-accent-foreground text-2xl" size={32} />
+      <div className="w-16 h-16 bg-accent rounded-xl flex items-center justify-center mb-6 overflow-hidden">
+        <img src={icon} alt={title + ' icon'} className="w-15 h-15 object-contain" />
       </div>
       
       <h3 className="font-manrope font-semibold text-xl mb-4">{title}</h3>

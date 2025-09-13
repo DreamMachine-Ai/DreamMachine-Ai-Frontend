@@ -6,6 +6,8 @@ import AnimatedButton from "@/components/AnimatedButton";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useRef, useState as useReactState } from "react";
+import ReCaptchaV2 from "@/components/ReCaptchaV2";
 
 export default function About() {
   const [formData, setFormData] = useState({
@@ -21,25 +23,25 @@ export default function About() {
       name: "Sarah Chen",
       role: "CEO & Co-Founder",
       description: "Former Pixar storyboard artist with 10+ years in animation and a passion for AI-driven creativity.",
-      imageUrl: "https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"
+      imageUrl: "./images/meet our teem (3).png"
     },
     {
       name: "Marcus Rodriguez",
       role: "CTO & Co-Founder",
       description: "Former Google AI researcher specializing in computer vision and natural language processing.",
-      imageUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"
+      imageUrl: "./images/meet our teem.png"
     },
     {
       name: "Emma Thompson",
       role: "Creative Director",
       description: "Award-winning visual storyteller and former Netflix content creator with expertise in cinematic design.",
-      imageUrl: "https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"
+      imageUrl: "./images/meet our teem (4).png"
     },
     {
       name: "David Kim",
       role: "Lead Engineer",
       description: "Full-stack engineer with experience at Tesla and SpaceX, specializing in scalable AI systems.",
-      imageUrl: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400"
+      imageUrl: "./images/meet our teem (2).png"
     }
   ];
 
@@ -48,28 +50,26 @@ export default function About() {
       name: "Robert Wilson",
       role: "Former Disney VP of Animation",
       description: "35+ years in animation, oversaw production of multiple Oscar-winning films.",
-      imageUrl: "https://images.unsplash.com/photo-1556157382-97eda2d62296?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300"
+      imageUrl: "./images/our advisor.png"
     },
     {
       name: "Dr. Lisa Zhang",
       role: "AI Ethics Researcher, Stanford",
       description: "Leading expert in responsible AI development and creative applications.",
-      imageUrl: "https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300"
+      imageUrl: "./images/our advisor (2).png"
     },
     {
       name: "Michael Garcia",
       role: "Partner, Andreessen Horowitz",
       description: "Investor in creative technology companies and entertainment platforms.",
-      imageUrl: "https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300"
+      imageUrl: "./images/our advisor (3).png"
     }
   ];
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    console.log("Form submitted:", formData);
-    // Handle form submission here
-  };
 
+
+  const [recaptchaToken, setRecaptchaToken] = useReactState<string | null>(null);
+  const recaptchaRef = useRef<any>(null);
   const handleInputChange = (field: string, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
@@ -134,7 +134,7 @@ export default function About() {
               transition={{ duration: 0.6 }}
             >
               <img 
-                src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
+                src="./images/our story.png" 
                 alt="Creative studio workspace" 
                 className="rounded-xl shadow-2xl" 
               />
@@ -216,7 +216,33 @@ export default function About() {
             >
               <h3 className="font-manrope font-bold text-3xl mb-8">Get In Touch</h3>
               
-              <form onSubmit={handleSubmit} className="space-y-6" data-testid="contact-form">
+              <form onSubmit={async (e) => {
+                e.preventDefault();
+                if (!recaptchaToken) {
+                  alert("Please complete the reCAPTCHA");
+                  return;
+                }
+                await fetch("https://formspree.io/f/xjkelzpe", {
+                  method: "POST",
+                  headers: {
+                    "Content-Type": "application/json",
+                  },
+                  body: JSON.stringify({
+                    firstName: formData.firstName,
+                    lastName: formData.lastName,
+                    email: formData.email,
+                    subject: formData.subject,
+                    message: formData.message,
+                    "g-recaptcha-response": recaptchaToken,
+                  }),
+                });
+                // Reset reCAPTCHA after submit
+                setRecaptchaToken(null);
+                if ((window as any).grecaptcha && document.querySelector('.g-recaptcha')) {
+                  (window as any).grecaptcha.reset();
+                }
+                // Optionally, show a success message or clear the form here
+              }} className="space-y-6" data-testid="contact-form">
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium mb-2">First Name</label>
@@ -277,6 +303,7 @@ export default function About() {
                   />
                 </div>
                 
+                <ReCaptchaV2 siteKey="6Ld9u8UrAAAAAFpgHo_1DbCD2GyeQuWVMbc2ggs6" onChange={setRecaptchaToken} />
                 <AnimatedButton
                   type="submit"
                   variant="accent"
@@ -305,7 +332,7 @@ export default function About() {
                     </div>
                     <div>
                       <p className="font-medium">Email</p>
-                      <p className="text-muted-foreground">hello@dreammachine-ai.com</p>
+                      <p className="text-muted-foreground">contact@DreamMachine-Ai.com</p>
                     </div>
                   </div>
                   
@@ -315,7 +342,7 @@ export default function About() {
                     </div>
                     <div>
                       <p className="font-medium">Phone</p>
-                      <p className="text-muted-foreground">+1 (555) 123-4567</p>
+                      <p className="text-muted-foreground">+17755174894</p>
                     </div>
                   </div>
                   
@@ -325,13 +352,13 @@ export default function About() {
                     </div>
                     <div>
                       <p className="font-medium">Office</p>
-                      <p className="text-muted-foreground">123 Innovation Drive, San Francisco, CA 94107</p>
+                      <p className="text-muted-foreground">980 S Hobart Blvd, Los Angeles, CA 90006, United States</p>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Chatbot Placeholder */}
+               {/* Chatbot Placeholder
               <div className="glass-card rounded-xl p-8 mb-8">
                 <div className="flex items-center justify-between mb-4">
                   <h4 className="font-manrope font-semibold text-lg">AI Assistant</h4>
@@ -364,7 +391,7 @@ export default function About() {
                 </div>
               </div>
 
-              {/* Demo Scheduler */}
+            
               <div className="glass-card rounded-xl p-8">
                 <h4 className="font-manrope font-semibold text-lg mb-4">Schedule a Demo</h4>
                 <p className="text-muted-foreground mb-6">
@@ -377,9 +404,9 @@ export default function About() {
                 >
                   Book Demo Call
                 </AnimatedButton>
-              </div>
+              </div> */}
             </motion.div>
-          </div>
+          </div> 
         </div>
       </section>
     </div>

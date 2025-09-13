@@ -150,7 +150,7 @@ export default function Pricing() {
           </motion.div>
 
           {/* FAQ Section */}
-          <div className="mt-20">
+          <div className="mt-20 ">
             <motion.h3
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -163,12 +163,14 @@ export default function Pricing() {
             
             <div className="grid md:grid-cols-2 gap-8">
               {faqs.map((faq, index) => (
+                
                 <motion.div
                   key={faq.question}
                   initial={{ opacity: 0, y: 40 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: (index + 5) * 0.1 }}
+                  whileHover={{ scale: 1.05, y: -5 }}
                   className="glass-card rounded-xl p-6"
                   data-testid={`faq-${index + 1}`}
                 >

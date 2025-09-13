@@ -28,16 +28,17 @@ export default function Navbar() {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2 group" data-testid="logo-link">
-            <div className="w-8 h-8 bg-accent rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+            {/* <div className="w-8 h-8 bg-accent rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
               <Brain className="text-accent-foreground text-lg" />
             </div>
             <span className="font-manrope font-bold text-xl gradient-text">
               DreamMachine AI
-            </span>
+            </span> */}
+            <img src="./images/logo.png" alt="DreamMachine AI Logo" className="h-28 w-40" />
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex pl-60 space-x-8">
             {navItems.map((item) => (
               <Link
                 key={item.path}
@@ -53,7 +54,7 @@ export default function Navbar() {
           </div>
 
           {/* Desktop Auth Buttons */}
-          <div className="hidden md:flex items-center space-x-4">
+          {/* <div className="hidden md:flex items-center space-x-4">
             <AnimatedButton
               variant="outline"
               className="px-4 py-2 text-sm font-medium"
@@ -68,7 +69,7 @@ export default function Navbar() {
             >
               Get Started
             </AnimatedButton>
-          </div>
+          </div> */}
 
           {/* Mobile Menu Button */}
           <button

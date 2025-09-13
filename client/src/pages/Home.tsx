@@ -7,9 +7,9 @@ export default function Home() {
     <div className="pt-16">
       {/* Hero Section */}
       <section className="relative pt-24 pb-12 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary via-background to-secondary opacity-60" />
-        
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Background image only for hero section, clipped by overflow-hidden */}
+        <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-primary via-background to-secondary opacity-60 pointer-events-none z-0" style={{ backgroundImage: "url('./images/transform your script (1).png')", backgroundSize: 'cover', backgroundRepeat: 'no-repeat', backgroundPosition: 'center' }} />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
@@ -43,20 +43,20 @@ export default function Home() {
               transition={{ delay: 0.4, duration: 0.6 }}
               className="flex flex-col sm:flex-row gap-4 justify-center"
             >
-              <AnimatedButton
+              <a href="https://app.dreammachine-ai.com/"><AnimatedButton
                 variant="accent"
                 className="px-8 py-4 text-lg neon-glow"
                 data-testid="button-generate-storyboard"
               >
                 Generate Storyboard Now
-              </AnimatedButton>
-              <AnimatedButton
+              </AnimatedButton> </a>
+              <a href="/how-it-works"><AnimatedButton
                 variant="outline"
                 className="px-8 py-4 text-lg"
                 data-testid="button-see-how-it-works"
               >
                 See How It Works
-              </AnimatedButton>
+              </AnimatedButton></a>
             </motion.div>
           </div>
 
@@ -70,6 +70,7 @@ export default function Home() {
                 transition={{ delay: 0.6, duration: 0.6 }}
                 className="glass-card rounded-xl p-6"
               >
+                
                 <h3 className="font-manrope font-semibold text-xl mb-4 text-accent">Your Script</h3>
                 <div className="bg-secondary rounded-lg p-4 font-mono text-sm">
                   <div className="text-muted-foreground mb-2">FADE IN:</div>
@@ -87,41 +88,41 @@ export default function Home() {
               </motion.div>
 
               {/* Arrow Animation */}
-              <div className="hidden md:flex justify-center">
+              {/* <div className="hidden md:flex justify-center">
                 <motion.div
                   animate={{ x: [0, 10, 0] }}
                   transition={{ duration: 2, repeat: Infinity }}
                 >
                   <ArrowRight className="text-accent text-3xl" />
                 </motion.div>
-              </div>
+              </div> */}
 
               {/* Generated Storyboard */}
               <motion.div
                 initial={{ opacity: 0, x: 50 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: 0.8, duration: 0.6 }}
-                className="glass-card rounded-xl p-6"
+                className="glass-card rounded-xl p-6 mt-28"
               >
                 <h3 className="font-manrope font-semibold text-xl mb-4 text-accent">AI Generated Storyboard</h3>
                 <div className="grid grid-cols-2 gap-2">
                   <img 
-                    src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
+                    src="./images/home page below section.png"
                     alt="Storyboard frame 1" 
                     className="rounded-lg opacity-80" 
                   />
                   <img 
-                    src="https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
+                    src="./images/home page below section (2).png" 
                     alt="Storyboard frame 2" 
                     className="rounded-lg opacity-80" 
                   />
                   <img 
-                    src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
+                    src="./images/home page below section (3).png"  
                     alt="Storyboard frame 3" 
                     className="rounded-lg opacity-80" 
                   />
                   <img 
-                    src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
+                    src="./images/home page below section (4).png"
                     alt="Storyboard frame 4" 
                     className="rounded-lg opacity-80" 
                   />
@@ -147,9 +148,56 @@ export default function Home() {
           <div className="w-24 h-24 bg-primary opacity-30 rounded-full blur-xl" />
         </motion.div>
       </section>
+      {/* Testimonial Section */}
+      <section className="py-20 bg-background">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.h2
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="text-center font-manrope font-bold text-3xl md:text-5xl mb-12 text-white"
+          >
+            What Our Users Say
+          </motion.h2>
+          <div className="grid md:grid-cols-3 gap-8">
+            {[{
+              name: 'Priya Sharma',
+              feedback: 'DreamMachine AI made my storyboard process 10x faster! The visuals are stunning and the workflow is so smooth.',
+              role: 'Film Director',
+              avatar: "./images/testimonial (3).png",
+            }, {
+              name: 'Alex Kim',
+              feedback: 'I love how easy it is to turn my scripts into animated previews. The AI understands my vision perfectly.',
+              role: 'Screenwriter',
+              avatar: "./images/testimonial (2).png",
+            }, {
+              name: 'Sara Lee',
+              feedback: 'The best tool for pitching ideas to clients. The export options and design are top-notch!',
+              role: 'Creative Producer',
+              avatar: "./images/testimonial.png",
+            }].map((t, i) => (
+              <motion.div
+                key={t.name}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: i * 0.2 }}
+                whileHover={{ scale: 1.04, boxShadow: '0 8px 32px 0 rgba(0,0,0,0.15)' }}
+                className="rounded-2xl bg-card shadow-lg p-8 flex flex-col items-center text-center border border-border transition-all duration-300"
+              >
+                <img src={t.avatar} alt={t.name} className="w-20 h-20 rounded-full border-4 border-primary mb-4 shadow-md" />
+                <p className="text-lg text-muted-foreground mb-4 font-medium">“{t.feedback}”</p>
+                <div className="font-manrope font-semibold text-prima text-xl">{t.name}</div>
+                <div className="text-accent-foreground text-sm">{t.role}</div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Feature Highlights */}
-      <section className="py-20 bg-secondary">
+      <section className="py-20 bg-rgb[ hsl(220, 15%, 8%)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -167,17 +215,17 @@ export default function Home() {
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
-                icon: Brain,
+                icon: "/images/home icon.png",
                 title: "AI Script Analysis",
                 description: "Advanced natural language processing understands your script's visual elements, emotions, and cinematic requirements."
               },
               {
-                icon: Film,
+                icon: "/images/home icon (2).png",
                 title: "Visual Generation",
                 description: "Create professional storyboard frames and rough animations that capture the essence of your narrative vision."
               },
               {
-                icon: Download,
+                icon: "/images/home icon (3).png",
                 title: "Export & Share",
                 description: "Export your storyboards as PDFs, animated GIFs, or MP4 videos for seamless collaboration and presentation."
               }
@@ -192,8 +240,8 @@ export default function Home() {
                 className="glass-card rounded-xl p-8 text-center transition-all duration-300"
                 data-testid={`feature-highlight-${index + 1}`}
               >
-                <div className="w-16 h-16 bg-accent rounded-xl flex items-center justify-center mx-auto mb-6">
-                  <feature.icon className="text-accent-foreground text-2xl" size={32} />
+                <div className="w-16 h-16 bg-accent rounded-xl flex items-center justify-center mx-auto mb-6 overflow-hidden">
+                  <img src={feature.icon} alt={feature.title + ' icon'} className="w-10 h-10 object-contain" />
                 </div>
                 <h3 className="font-manrope font-semibold text-xl mb-4">{feature.title}</h3>
                 <p className="text-muted-foreground">{feature.description}</p>
@@ -239,22 +287,22 @@ export default function Home() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <img 
-                  src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
+                  src="./images/see it in action.png"
                   alt="Action storyboard 1" 
                   className="rounded-lg" 
                 />
                 <img 
-                  src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
+                  src="./images/see it in action (2).png"
                   alt="Action storyboard 2" 
                   className="rounded-lg" 
                 />
                 <img 
-                  src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
+                  src="./images/see it in action (3).png" 
                   alt="Action storyboard 3" 
                   className="rounded-lg" 
                 />
                 <img 
-                  src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
+                  src="./images/see it in action (4).png"
                   alt="Action storyboard 4" 
                   className="rounded-lg" 
                 />

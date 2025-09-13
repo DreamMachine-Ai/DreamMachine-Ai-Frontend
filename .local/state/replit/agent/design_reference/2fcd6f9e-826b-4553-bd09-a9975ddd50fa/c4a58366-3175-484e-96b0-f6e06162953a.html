@@ -1,0 +1,1283 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DreamMachine AI - Transform Scripts into Storyboards</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    manrope: ["Manrope", "sans-serif"],
+                    satoshi: ["Satoshi", "sans-serif"],
+                },
+                animation: {
+                    'fade-in': 'fadeIn 0.6s ease-out forwards',
+                    'slide-up': 'slideUp 0.8s ease-out forwards',
+                    'scale-in': 'scaleIn 0.5s ease-out forwards',
+                    'morph': 'morph 3s ease-in-out infinite',
+                    'float': 'float 6s ease-in-out infinite',
+                },
+                keyframes: {
+                    fadeIn: {
+                        '0%': { opacity: '0', transform: 'translateY(20px)' },
+                        '100%': { opacity: '1', transform: 'translateY(0)' }
+                    },
+                    slideUp: {
+                        '0%': { opacity: '0', transform: 'translateY(40px)' },
+                        '100%': { opacity: '1', transform: 'translateY(0)' }
+                    },
+                    scaleIn: {
+                        '0%': { opacity: '0', transform: 'scale(0.9)' },
+                        '100%': { opacity: '1', transform: 'scale(1)' }
+                    },
+                    morph: {
+                        '0%, 100%': { transform: 'scale(1) rotate(0deg)' },
+                        '50%': { transform: 'scale(1.05) rotate(1deg)' }
+                    },
+                    float: {
+                        '0%, 100%': { transform: 'translateY(0px)' },
+                        '50%': { transform: 'translateY(-10px)' }
+                    }
+                }
+            },
+        }
+    };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Satoshi:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --background: hsl(220 15% 8%);
+            --foreground: hsl(220 20% 95%);
+            --card: hsl(285 20% 12%);
+            --card-foreground: hsl(220 20% 95%);
+            --primary: hsl(285 75% 14%);
+            --primary-foreground: hsl(220 20% 95%);
+            --secondary: hsl(285 15% 20%);
+            --secondary-foreground: hsl(220 20% 95%);
+            --muted: hsl(285 10% 25%);
+            --muted-foreground: hsl(220 10% 70%);
+            --accent: hsl(15 100% 62%);
+            --accent-foreground: hsl(220 20% 95%);
+            --border: hsl(285 15% 25%);
+            --input: hsl(285 15% 20%);
+            --ring: hsl(15 100% 62%);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Satoshi', sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            overflow-x: hidden;
+        }
+
+        .font-manrope {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent), #FF8A65);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glass-card {
+            background: rgba(46, 11, 59, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 111, 60, 0.2);
+        }
+
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(255, 111, 60, 0.3);
+        }
+
+        .staggered-animation {
+            animation-delay: calc(var(--delay, 0) * 0.1s);
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .nav-item {
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover {
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground">
+    <!-- @COMPONENT: Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-card border-b border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-accent rounded-lg flex items-center justify-center">
+                        <i class="fas fa-brain text-accent-foreground text-lg"></i>
+                    </div>
+                    <span class="font-manrope font-bold text-xl gradient-text">DreamMachine AI</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="nav-item" data-page="home">Home</a>
+                    <a href="#" class="nav-item" data-page="features">Features</a>
+                    <a href="#" class="nav-item" data-page="how-it-works">How It Works</a>
+                    <a href="#" class="nav-item" data-page="pricing">Pricing</a>
+                    <a href="#" class="nav-item" data-page="about">About</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <button class="px-4 py-2 text-sm font-medium rounded-lg border border-border hover:bg-secondary transition-all duration-300">
+                        Sign In
+                    </button>
+                    <button class="px-4 py-2 text-sm font-medium bg-accent text-accent-foreground rounded-lg hover:scale-105 transition-all duration-300 neon-glow">
+                        Get Started
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button class="text-foreground hover:text-accent">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: Navigation -->
+
+    <!-- @COMPONENT: HomePage -->
+    <div id="home" class="page active">
+        <!-- Hero Section -->
+        <section class="relative pt-24 pb-12 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-primary via-background to-secondary opacity-60"></div>
+            
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="font-manrope font-bold text-4xl md:text-6xl lg:text-7xl mb-6 animate-fade-in">
+                        Transform Your Script Into
+                        <span class="gradient-text block animate-morph">Storyboards Instantly</span>
+                    </h1>
+                    
+                    <p class="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl mx-auto animate-slide-up" style="animation-delay: 0.2s;">
+                        AI generates visual storyboards and rough animations directly from your script to bring your ideas to life.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up" style="animation-delay: 0.4s;">
+                        <button class="px-8 py-4 bg-accent text-accent-foreground rounded-lg font-semibold text-lg hover:scale-105 transition-all duration-300 neon-glow">
+                            Generate Storyboard Now
+                        </button>
+                        <button class="px-8 py-4 border border-border rounded-lg font-semibold text-lg hover:bg-secondary transition-all duration-300">
+                            See How It Works
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Animated Script to Storyboard Demo -->
+                <div class="relative max-w-5xl mx-auto">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <!-- Script Input -->
+                        <div class="glass-card rounded-xl p-6 animate-slide-up" style="animation-delay: 0.6s;">
+                            <h3 class="font-manrope font-semibold text-xl mb-4 text-accent">Your Script</h3>
+                            <div class="bg-secondary rounded-lg p-4 font-mono text-sm">
+                                <div class="text-muted-foreground mb-2">FADE IN:</div>
+                                <div class="mb-2">EXT. CITY STREET - DAY</div>
+                                <div class="mb-2 text-accent">SARAH walks down a busy street, checking her phone.</div>
+                                <div class="typing-animation">The camera follows her movement...</div>
+                            </div>
+                        </div>
+
+                        <!-- Arrow Animation -->
+                        <div class="hidden md:flex justify-center animate-float">
+                            <i class="fas fa-arrow-right text-accent text-3xl"></i>
+                        </div>
+
+                        <!-- Generated Storyboard -->
+                        <div class="glass-card rounded-xl p-6 animate-slide-up" style="animation-delay: 0.8s;">
+                            <h3 class="font-manrope font-semibold text-xl mb-4 text-accent">AI Generated Storyboard</h3>
+                            <div class="grid grid-cols-2 gap-2">
+                                <!-- Placeholder for AI-generated storyboard sketches -->
+                                <!-- A hand-drawn sketch style storyboard frame showing a woman walking on a city street -->
+                                <img src="https://pixabay.com/get/g3f0d4f50c7fd913ecbeb9f89db760ec5e4b874c455b2b06d9de81962b77186b28cf1510660c83ca56ff435193dd6e2e0e52b0bc15fd3368781aedea03a428c59_1280.jpg" alt="Storyboard frame 1" class="rounded-lg opacity-80" />
+                                <!-- A cinematic storyboard frame showing a close-up of hands holding a smartphone -->
+                                <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Storyboard frame 2" class="rounded-lg opacity-80" />
+                                <!-- A wide shot storyboard frame of a busy urban street with pedestrians -->
+                                <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Storyboard frame 3" class="rounded-lg opacity-80" />
+                                <!-- A camera movement storyboard frame showing directional arrows -->
+                                <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Storyboard frame 4" class="rounded-lg opacity-80" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Floating Elements -->
+            <div class="absolute top-20 left-10 animate-float" style="animation-delay: 1s;">
+                <div class="w-16 h-16 bg-accent opacity-20 rounded-full blur-xl"></div>
+            </div>
+            <div class="absolute bottom-20 right-10 animate-float" style="animation-delay: 2s;">
+                <div class="w-24 h-24 bg-primary opacity-30 rounded-full blur-xl"></div>
+            </div>
+        </section>
+
+        <!-- Feature Highlights -->
+        <section class="py-20 bg-secondary">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="font-manrope font-bold text-3xl md:text-5xl mb-6">Powered by Advanced AI</h2>
+                    <p class="text-xl text-muted-foreground max-w-2xl mx-auto">Transform your creative vision into visual reality with cutting-edge artificial intelligence</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Feature 1 -->
+                    <div class="glass-card rounded-xl p-8 text-center animate-scale-in staggered-animation" style="--delay: 1;">
+                        <div class="w-16 h-16 bg-accent rounded-xl flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-magic text-accent-foreground text-2xl"></i>
+                        </div>
+                        <h3 class="font-manrope font-semibold text-xl mb-4">AI Script Analysis</h3>
+                        <p class="text-muted-foreground">Advanced natural language processing understands your script's visual elements, emotions, and cinematic requirements.</p>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="glass-card rounded-xl p-8 text-center animate-scale-in staggered-animation" style="--delay: 2;">
+                        <div class="w-16 h-16 bg-accent rounded-xl flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-film text-accent-foreground text-2xl"></i>
+                        </div>
+                        <h3 class="font-manrope font-semibold text-xl mb-4">Visual Generation</h3>
+                        <p class="text-muted-foreground">Create professional storyboard frames and rough animations that capture the essence of your narrative vision.</p>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="glass-card rounded-xl p-8 text-center animate-scale-in staggered-animation" style="--delay: 3;">
+                        <div class="w-16 h-16 bg-accent rounded-xl flex items-center justify-center mx-auto mb-6">
+                            <i class="fas fa-download text-accent-foreground text-2xl"></i>
+                        </div>
+                        <h3 class="font-manrope font-semibold text-xl mb-4">Export & Share</h3>
+                        <p class="text-muted-foreground">Export your storyboards as PDFs, animated GIFs, or MP4 videos for seamless collaboration and presentation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Preview Carousel -->
+        <section class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="font-manrope font-bold text-3xl md:text-5xl mb-6">See It In Action</h2>
+                    <p class="text-xl text-muted-foreground">Real examples of scripts transformed into visual stories</p>
+                </div>
+
+                <div class="relative overflow-hidden rounded-xl">
+                    <div class="flex transition-transform duration-500" id="carousel">
+                        <!-- Carousel Item 1 -->
+                        <div class="min-w-full">
+                            <div class="glass-card rounded-xl p-8">
+                                <div class="grid md:grid-cols-2 gap-8 items-center">
+                                    <div>
+                                        <h3 class="font-manrope font-semibold text-2xl mb-4">Action Sequence</h3>
+                                        <div class="bg-secondary rounded-lg p-4 mb-6 font-mono text-sm">
+                                            <div class="text-accent">CHASE SCENE - The hero runs through narrow alleyways, jumping over obstacles...</div>
+                                        </div>
+                                        <div class="flex items-center space-x-4 text-sm text-muted-foreground">
+                                            <span><i class="fas fa-clock mr-2"></i>Generated in 30s</span>
+                                            <span><i class="fas fa-image mr-2"></i>12 frames</span>
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <!-- Dynamic action scene storyboard showing a person running through urban alleyways -->
+                                        <img src="https://images.unsplash.com/photo-1568602471122-7832951cc4c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Action storyboard 1" class="rounded-lg" />
+                                        <!-- Overhead view storyboard frame of someone jumping over street obstacles -->
+                                        <img src="https://pixabay.com/get/g8e9dc3c017144c540af8e2f75db55be9dd50f9b4b7cba82b3dc48cfb6c3b8f254e3351d24dfc200eb0c47604e435251dee34c2a34e6fed08672387940d4f9590_1280.jpg" alt="Action storyboard 2" class="rounded-lg" />
+                                        <!-- Close-up storyboard frame focusing on determined facial expression during chase -->
+                                        <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Action storyboard 3" class="rounded-lg" />
+                                        <!-- Wide angle storyboard showing the full chase scene environment -->
+                                        <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Action storyboard 4" class="rounded-lg" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Carousel Controls -->
+                    <div class="flex justify-center mt-8 space-x-2">
+                        <button class="w-3 h-3 rounded-full bg-accent opacity-100"></button>
+                        <button class="w-3 h-3 rounded-full bg-muted opacity-50"></button>
+                        <button class="w-3 h-3 rounded-full bg-muted opacity-50"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <!-- @END_COMPONENT: HomePage -->
+
+    <!-- @COMPONENT: FeaturesPage -->
+    <div id="features" class="page">
+        <section class="pt-24 pb-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="font-manrope font-bold text-4xl md:text-6xl mb-6 gradient-text">Powerful Features</h1>
+                    <p class="text-xl text-muted-foreground max-w-3xl mx-auto">Everything you need to transform scripts into professional visual storyboards</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Feature 1 -->
+                    <div class="glass-card rounded-xl p-8 hover:scale-105 hover:neon-glow transition-all duration-300 animate-slide-up staggered-animation" style="--delay: 1;">
+                        <div class="w-16 h-16 bg-accent rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-brain text-accent-foreground text-2xl"></i>
+                        </div>
+                        <h3 class="font-manrope font-semibold text-xl mb-4">AI-Powered Script-to-Storyboard Conversion</h3>
+                        <p class="text-muted-foreground mb-6">Advanced AI analyzes your script's narrative structure, character actions, and visual elements to generate accurate storyboard representations.</p>
+                        <ul class="text-sm space-y-2">
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i>Natural language processing</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i>Character recognition</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i>Scene analysis</li>
+                        </ul>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="glass-card rounded-xl p-8 hover:scale-105 hover:neon-glow transition-all duration-300 animate-slide-up staggered-animation" style="--delay: 2;">
+                        <div class="w-16 h-16 bg-accent rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-play text-accent-foreground text-2xl"></i>
+                        </div>
+                        <h3 class="font-manrope font-semibold text-xl mb-4">Rough Animation Generation</h3>
+                        <p class="text-muted-foreground mb-6">Create basic animated previews to visualize camera movements, character actions, and scene transitions before full production.</p>
+                        <ul class="text-sm space-y-2">
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i>Camera movement simulation</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i>Character animation</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i>Transition effects</li>
+                        </ul>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="glass-card rounded-xl p-8 hover:scale-105 hover:neon-glow transition-all duration-300 animate-slide-up staggered-animation" style="--delay: 3;">
+                        <div class="w-16 h-16 bg-accent rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-palette text-accent-foreground text-2xl"></i>
+                        </div>
+                        <h3 class="font-manrope font-semibold text-xl mb-4">Multiple Art Styles & Visual Templates</h3>
+                        <p class="text-muted-foreground mb-6">Choose from various artistic styles and templates to match your project's aesthetic and creative vision.</p>
+                        <ul class="text-sm space-y-2">
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i>Sketch style</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i>Comic book style</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i>Cinematic style</li>
+                        </ul>
+                    </div>
+
+                    <!-- Feature 4 -->
+                    <div class="glass-card rounded-xl p-8 hover:scale-105 hover:neon-glow transition-all duration-300 animate-slide-up staggered-animation" style="--delay: 4;">
+                        <div class="w-16 h-16 bg-accent rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-download text-accent-foreground text-2xl"></i>
+                        </div>
+                        <h3 class="font-manrope font-semibold text-xl mb-4">Export Options (PDF, GIF, MP4)</h3>
+                        <p class="text-muted-foreground mb-6">Export your storyboards in multiple formats for different use cases and sharing preferences.</p>
+                        <ul class="text-sm space-y-2">
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i>High-resolution PDF</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i>Animated GIF</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i>MP4 video</li>
+                        </ul>
+                    </div>
+
+                    <!-- Feature 5 -->
+                    <div class="glass-card rounded-xl p-8 hover:scale-105 hover:neon-glow transition-all duration-300 animate-slide-up staggered-animation" style="--delay: 5;">
+                        <div class="w-16 h-16 bg-accent rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-users text-accent-foreground text-2xl"></i>
+                        </div>
+                        <h3 class="font-manrope font-semibold text-xl mb-4">Collaboration & Team Review Tools</h3>
+                        <p class="text-muted-foreground mb-6">Work seamlessly with your team through built-in collaboration features and review workflows.</p>
+                        <ul class="text-sm space-y-2">
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i>Real-time collaboration</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i>Comment system</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i>Version control</li>
+                        </ul>
+                    </div>
+
+                    <!-- Feature 6 -->
+                    <div class="glass-card rounded-xl p-8 hover:scale-105 hover:neon-glow transition-all duration-300 animate-slide-up staggered-animation" style="--delay: 6;">
+                        <div class="w-16 h-16 bg-accent rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-history text-accent-foreground text-2xl"></i>
+                        </div>
+                        <h3 class="font-manrope font-semibold text-xl mb-4">Script Editing & Version History</h3>
+                        <p class="text-muted-foreground mb-6">Built-in script editor with version control to track changes and maintain project history.</p>
+                        <ul class="text-sm space-y-2">
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i>Script editor</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i>Version tracking</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-2"></i>Change history</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- CTA Section -->
+                <div class="text-center mt-20">
+                    <div class="glass-card rounded-xl p-12 max-w-4xl mx-auto">
+                        <h2 class="font-manrope font-bold text-3xl mb-6">Ready to Transform Your Scripts?</h2>
+                        <p class="text-xl text-muted-foreground mb-8">Join thousands of creators who are already using AI to bring their stories to life.</p>
+                        <button class="px-8 py-4 bg-accent text-accent-foreground rounded-lg font-semibold text-lg hover:scale-105 transition-all duration-300 neon-glow">
+                            Start Creating Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <!-- @END_COMPONENT: FeaturesPage -->
+
+    <!-- @COMPONENT: HowItWorksPage -->
+    <div id="how-it-works" class="page">
+        <section class="pt-24 pb-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="font-manrope font-bold text-4xl md:text-6xl mb-6 gradient-text">How It Works</h1>
+                    <p class="text-xl text-muted-foreground max-w-3xl mx-auto">Transform your scripts into visual storyboards in four simple steps</p>
+                </div>
+
+                <!-- Interactive Process Timeline -->
+                <div class="relative">
+                    <!-- Progress Line -->
+                    <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-border hidden lg:block">
+                        <div class="h-1/4 bg-accent transition-all duration-1000" id="progress-line"></div>
+                    </div>
+
+                    <!-- Steps -->
+                    <div class="space-y-20">
+                        <!-- Step 1 -->
+                        <div class="flex flex-col lg:flex-row items-center gap-12">
+                            <div class="lg:w-1/2 animate-slide-up" style="animation-delay: 0.2s;">
+                                <div class="flex items-center mb-6">
+                                    <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center text-accent-foreground font-bold text-xl mr-4">1</div>
+                                    <h3 class="font-manrope font-bold text-2xl">Upload or Type Your Script</h3>
+                                </div>
+                                <p class="text-lg text-muted-foreground mb-6">Start by uploading your existing script file or use our built-in editor to write directly in the platform. Our system supports all major screenplay formats.</p>
+                                <div class="flex items-center space-x-4 text-sm">
+                                    <span class="flex items-center"><i class="fas fa-file-upload text-accent mr-2"></i>Upload files</span>
+                                    <span class="flex items-center"><i class="fas fa-edit text-accent mr-2"></i>Built-in editor</span>
+                                    <span class="flex items-center"><i class="fas fa-check text-accent mr-2"></i>Format validation</span>
+                                </div>
+                            </div>
+                            <div class="lg:w-1/2 animate-scale-in" style="animation-delay: 0.4s;">
+                                <div class="glass-card rounded-xl p-6">
+                                    <div class="bg-secondary rounded-lg p-6 font-mono text-sm">
+                                        <div class="text-muted-foreground mb-2">FADE IN:</div>
+                                        <div class="mb-2">EXT. COFFEE SHOP - MORNING</div>
+                                        <div class="mb-2">A quaint coffee shop with large windows. EMMA (25) sits at a corner table, typing on her laptop.</div>
+                                        <div class="text-accent">EMMA looks up as the doorbell chimes...</div>
+                                        <div class="text-muted-foreground mt-4 text-xs">✓ Script validated and ready for processing</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="flex flex-col lg:flex-row-reverse items-center gap-12">
+                            <div class="lg:w-1/2 animate-slide-up" style="animation-delay: 0.6s;">
+                                <div class="flex items-center mb-6">
+                                    <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center text-accent-foreground font-bold text-xl mr-4">2</div>
+                                    <h3 class="font-manrope font-bold text-2xl">AI Analyzes and Converts Script</h3>
+                                </div>
+                                <p class="text-lg text-muted-foreground mb-6">Our advanced AI engine processes your script, identifying characters, actions, settings, and camera directions to create accurate visual representations.</p>
+                                <div class="flex items-center space-x-4 text-sm">
+                                    <span class="flex items-center"><i class="fas fa-brain text-accent mr-2"></i>AI analysis</span>
+                                    <span class="flex items-center"><i class="fas fa-eye text-accent mr-2"></i>Scene detection</span>
+                                    <span class="flex items-center"><i class="fas fa-users text-accent mr-2"></i>Character mapping</span>
+                                </div>
+                            </div>
+                            <div class="lg:w-1/2 animate-scale-in" style="animation-delay: 0.8s;">
+                                <div class="glass-card rounded-xl p-6">
+                                    <div class="bg-secondary rounded-lg p-6">
+                                        <div class="flex items-center justify-between mb-4">
+                                            <h4 class="font-semibold text-accent">AI Processing</h4>
+                                            <div class="flex space-x-1">
+                                                <div class="w-2 h-2 bg-accent rounded-full animate-pulse"></div>
+                                                <div class="w-2 h-2 bg-accent rounded-full animate-pulse" style="animation-delay: 0.2s;"></div>
+                                                <div class="w-2 h-2 bg-accent rounded-full animate-pulse" style="animation-delay: 0.4s;"></div>
+                                            </div>
+                                        </div>
+                                        <div class="space-y-3 text-sm">
+                                            <div class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i>Scene breakdown complete</div>
+                                            <div class="flex items-center"><i class="fas fa-check text-green-400 mr-2"></i>Characters identified: Emma, Background extras</div>
+                                            <div class="flex items-center"><i class="fas fa-spinner fa-spin text-accent mr-2"></i>Generating visual frames...</div>
+                                            <div class="flex items-center text-muted-foreground"><i class="fas fa-clock mr-2"></i>Estimated time: 45 seconds</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="flex flex-col lg:flex-row items-center gap-12">
+                            <div class="lg:w-1/2 animate-slide-up" style="animation-delay: 1s;">
+                                <div class="flex items-center mb-6">
+                                    <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center text-accent-foreground font-bold text-xl mr-4">3</div>
+                                    <h3 class="font-manrope font-bold text-2xl">Review & Customize</h3>
+                                </div>
+                                <p class="text-lg text-muted-foreground mb-6">Review the generated storyboards and rough animations. Customize visual styles, adjust scenes, and add annotations to perfect your vision.</p>
+                                <div class="flex items-center space-x-4 text-sm">
+                                    <span class="flex items-center"><i class="fas fa-eye text-accent mr-2"></i>Preview frames</span>
+                                    <span class="flex items-center"><i class="fas fa-palette text-accent mr-2"></i>Style options</span>
+                                    <span class="flex items-center"><i class="fas fa-edit text-accent mr-2"></i>Customization</span>
+                                </div>
+                            </div>
+                            <div class="lg:w-1/2 animate-scale-in" style="animation-delay: 1.2s;">
+                                <div class="glass-card rounded-xl p-6">
+                                    <h4 class="font-semibold text-accent mb-4">Generated Storyboard Preview</h4>
+                                    <div class="grid grid-cols-2 gap-4 mb-4">
+                                        <!-- Cozy coffee shop interior with large windows and warm lighting -->
+                                        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200" alt="Coffee shop scene" class="rounded-lg" />
+                                        <!-- Young woman typing on laptop at a cafe table near window -->
+                                        <img src="https://pixabay.com/get/g8222a4bf41e0fd268cbcdb40853d95f8ce221f768217f9de493cedc0f57450936270dc44902d619372af5b3b432d270836229906e75c8d2d388656ad39fe00d6_1280.jpg" alt="Woman working on laptop" class="rounded-lg" />
+                                        <!-- Close-up of cafe door with bell chiming, showing entrance -->
+                                        <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200" alt="Cafe door entrance" class="rounded-lg" />
+                                        <!-- Medium shot of woman looking up from laptop towards door -->
+                                        <img src="https://images.unsplash.com/photo-1525253013412-55c1a69a5738?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200" alt="Woman looking up" class="rounded-lg" />
+                                    </div>
+                                    <div class="flex items-center justify-between text-sm">
+                                        <span class="text-muted-foreground">4 frames generated</span>
+                                        <button class="text-accent hover:underline">Customize Style</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="flex flex-col lg:flex-row-reverse items-center gap-12">
+                            <div class="lg:w-1/2 animate-slide-up" style="animation-delay: 1.4s;">
+                                <div class="flex items-center mb-6">
+                                    <div class="w-16 h-16 bg-accent rounded-full flex items-center justify-center text-accent-foreground font-bold text-xl mr-4">4</div>
+                                    <h3 class="font-manrope font-bold text-2xl">Export, Share, or Iterate</h3>
+                                </div>
+                                <p class="text-lg text-muted-foreground mb-6">Download your storyboards in your preferred format, share with your team for collaboration, or continue iterating to refine your vision.</p>
+                                <div class="flex items-center space-x-4 text-sm">
+                                    <span class="flex items-center"><i class="fas fa-download text-accent mr-2"></i>Multiple formats</span>
+                                    <span class="flex items-center"><i class="fas fa-share text-accent mr-2"></i>Team sharing</span>
+                                    <span class="flex items-center"><i class="fas fa-sync text-accent mr-2"></i>Iterate & improve</span>
+                                </div>
+                            </div>
+                            <div class="lg:w-1/2 animate-scale-in" style="animation-delay: 1.6s;">
+                                <div class="glass-card rounded-xl p-6">
+                                    <h4 class="font-semibold text-accent mb-4">Export Options</h4>
+                                    <div class="space-y-3">
+                                        <div class="flex items-center justify-between p-3 bg-secondary rounded-lg">
+                                            <div class="flex items-center">
+                                                <i class="fas fa-file-pdf text-red-400 mr-3"></i>
+                                                <span>High-Resolution PDF</span>
+                                            </div>
+                                            <button class="text-accent hover:underline text-sm">Download</button>
+                                        </div>
+                                        <div class="flex items-center justify-between p-3 bg-secondary rounded-lg">
+                                            <div class="flex items-center">
+                                                <i class="fas fa-file-video text-blue-400 mr-3"></i>
+                                                <span>Animated MP4</span>
+                                            </div>
+                                            <button class="text-accent hover:underline text-sm">Download</button>
+                                        </div>
+                                        <div class="flex items-center justify-between p-3 bg-secondary rounded-lg">
+                                            <div class="flex items-center">
+                                                <i class="fas fa-share-alt text-green-400 mr-3"></i>
+                                                <span>Share with Team</span>
+                                            </div>
+                                            <button class="text-accent hover:underline text-sm">Share</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Section -->
+                <div class="text-center mt-20">
+                    <div class="glass-card rounded-xl p-12 max-w-4xl mx-auto">
+                        <h2 class="font-manrope font-bold text-3xl mb-6">Ready to See Your Script Come to Life?</h2>
+                        <p class="text-xl text-muted-foreground mb-8">Start your free trial and transform your first script in minutes.</p>
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                            <button class="px-8 py-4 bg-accent text-accent-foreground rounded-lg font-semibold text-lg hover:scale-105 transition-all duration-300 neon-glow">
+                                Start Free Trial
+                            </button>
+                            <button class="px-8 py-4 border border-border rounded-lg font-semibold text-lg hover:bg-secondary transition-all duration-300">
+                                Watch Demo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <!-- @END_COMPONENT: HowItWorksPage -->
+
+    <!-- @COMPONENT: PricingPage -->
+    <div id="pricing" class="page">
+        <section class="pt-24 pb-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h1 class="font-manrope font-bold text-4xl md:text-6xl mb-6 gradient-text">Simple, Transparent Pricing</h1>
+                    <p class="text-xl text-muted-foreground max-w-3xl mx-auto">Choose the plan that fits your creative workflow and scale as you grow</p>
+                </div>
+
+                <!-- Pricing Cards -->
+                <div class="grid md:grid-cols-3 gap-8 mb-16">
+                    <!-- Free Trial -->
+                    <div class="glass-card rounded-xl p-8 hover:scale-105 transition-all duration-300 animate-slide-up" style="--delay: 1;">
+                        <div class="text-center mb-8">
+                            <h3 class="font-manrope font-bold text-2xl mb-2">Free Trial</h3>
+                            <div class="text-4xl font-bold mb-2">$0</div>
+                            <p class="text-muted-foreground">For 7 days</p>
+                        </div>
+                        
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-3"></i>3 script conversions</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-3"></i>Basic storyboard styles</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-3"></i>PDF export</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-3"></i>Community support</li>
+                            <li class="flex items-center text-muted-foreground"><i class="fas fa-times mr-3"></i>No rough animations</li>
+                            <li class="flex items-center text-muted-foreground"><i class="fas fa-times mr-3"></i>No team collaboration</li>
+                        </ul>
+                        
+                        <button class="w-full py-3 border border-border rounded-lg font-semibold hover:bg-secondary transition-all duration-300">
+                            Start Free Trial
+                        </button>
+                    </div>
+
+                    <!-- Pro Plan -->
+                    <div class="glass-card rounded-xl p-8 hover:scale-105 transition-all duration-300 animate-slide-up border-accent relative" style="--delay: 2;">
+                        <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                            <span class="bg-accent text-accent-foreground px-4 py-1 rounded-full text-sm font-semibold">Most Popular</span>
+                        </div>
+                        
+                        <div class="text-center mb-8">
+                            <h3 class="font-manrope font-bold text-2xl mb-2">Pro Plan</h3>
+                            <div class="text-4xl font-bold mb-2">$29</div>
+                            <p class="text-muted-foreground">per month</p>
+                        </div>
+                        
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-3"></i>Unlimited script conversions</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-3"></i>All storyboard styles</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-3"></i>Rough animations</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-3"></i>PDF, GIF, MP4 export</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-3"></i>Team collaboration (5 users)</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-3"></i>Priority support</li>
+                        </ul>
+                        
+                        <button class="w-full py-3 bg-accent text-accent-foreground rounded-lg font-semibold hover:scale-105 transition-all duration-300 neon-glow">
+                            Start Pro Plan
+                        </button>
+                    </div>
+
+                    <!-- Enterprise Plan -->
+                    <div class="glass-card rounded-xl p-8 hover:scale-105 transition-all duration-300 animate-slide-up" style="--delay: 3;">
+                        <div class="text-center mb-8">
+                            <h3 class="font-manrope font-bold text-2xl mb-2">Enterprise</h3>
+                            <div class="text-4xl font-bold mb-2">$99</div>
+                            <p class="text-muted-foreground">per month</p>
+                        </div>
+                        
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-3"></i>Everything in Pro</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-3"></i>Unlimited team members</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-3"></i>Custom art styles</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-3"></i>API access</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-3"></i>White-label options</li>
+                            <li class="flex items-center"><i class="fas fa-check text-accent mr-3"></i>Dedicated support</li>
+                        </ul>
+                        
+                        <button class="w-full py-3 border border-border rounded-lg font-semibold hover:bg-secondary transition-all duration-300">
+                            Contact Sales
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Feature Comparison Table -->
+                <div class="glass-card rounded-xl p-8 animate-slide-up" style="--delay: 4;">
+                    <h3 class="font-manrope font-bold text-2xl mb-8 text-center">Feature Comparison</h3>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-border">
+                                    <th class="text-left py-4 px-4 font-semibold">Features</th>
+                                    <th class="text-center py-4 px-4 font-semibold">Free Trial</th>
+                                    <th class="text-center py-4 px-4 font-semibold">Pro Plan</th>
+                                    <th class="text-center py-4 px-4 font-semibold">Enterprise</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-border">
+                                <tr>
+                                    <td class="py-4 px-4">Script Conversions per Month</td>
+                                    <td class="text-center py-4 px-4">3</td>
+                                    <td class="text-center py-4 px-4">Unlimited</td>
+                                    <td class="text-center py-4 px-4">Unlimited</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4 px-4">Storyboard Styles</td>
+                                    <td class="text-center py-4 px-4">Basic (3)</td>
+                                    <td class="text-center py-4 px-4">All (12)</td>
+                                    <td class="text-center py-4 px-4">All + Custom</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4 px-4">Rough Animations</td>
+                                    <td class="text-center py-4 px-4"><i class="fas fa-times text-muted-foreground"></i></td>
+                                    <td class="text-center py-4 px-4"><i class="fas fa-check text-accent"></i></td>
+                                    <td class="text-center py-4 px-4"><i class="fas fa-check text-accent"></i></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4 px-4">Export Formats</td>
+                                    <td class="text-center py-4 px-4">PDF</td>
+                                    <td class="text-center py-4 px-4">PDF, GIF, MP4</td>
+                                    <td class="text-center py-4 px-4">All formats</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4 px-4">Team Collaboration</td>
+                                    <td class="text-center py-4 px-4"><i class="fas fa-times text-muted-foreground"></i></td>
+                                    <td class="text-center py-4 px-4">5 users</td>
+                                    <td class="text-center py-4 px-4">Unlimited</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4 px-4">API Access</td>
+                                    <td class="text-center py-4 px-4"><i class="fas fa-times text-muted-foreground"></i></td>
+                                    <td class="text-center py-4 px-4"><i class="fas fa-times text-muted-foreground"></i></td>
+                                    <td class="text-center py-4 px-4"><i class="fas fa-check text-accent"></i></td>
+                                </tr>
+                                <tr>
+                                    <td class="py-4 px-4">Support Level</td>
+                                    <td class="text-center py-4 px-4">Community</td>
+                                    <td class="text-center py-4 px-4">Priority</td>
+                                    <td class="text-center py-4 px-4">Dedicated</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- FAQ Section -->
+                <div class="mt-20">
+                    <h3 class="font-manrope font-bold text-3xl mb-12 text-center">Frequently Asked Questions</h3>
+                    
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="glass-card rounded-xl p-6 animate-scale-in" style="--delay: 5;">
+                            <h4 class="font-semibold text-lg mb-3">Can I change plans anytime?</h4>
+                            <p class="text-muted-foreground">Yes, you can upgrade or downgrade your plan at any time. Changes take effect immediately with prorated billing.</p>
+                        </div>
+                        
+                        <div class="glass-card rounded-xl p-6 animate-scale-in" style="--delay: 6;">
+                            <h4 class="font-semibold text-lg mb-3">What script formats are supported?</h4>
+                            <p class="text-muted-foreground">We support all major screenplay formats including Final Draft, Fountain, PDF, and plain text.</p>
+                        </div>
+                        
+                        <div class="glass-card rounded-xl p-6 animate-scale-in" style="--delay: 7;">
+                            <h4 class="font-semibold text-lg mb-3">Is there a limit on script length?</h4>
+                            <p class="text-muted-foreground">Free trial supports scripts up to 10 pages. Pro and Enterprise plans have no length limitations.</p>
+                        </div>
+                        
+                        <div class="glass-card rounded-xl p-6 animate-scale-in" style="--delay: 8;">
+                            <h4 class="font-semibold text-lg mb-3">Do you offer refunds?</h4>
+                            <p class="text-muted-foreground">We offer a 30-day money-back guarantee for all paid plans. No questions asked.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <!-- @END_COMPONENT: PricingPage -->
+
+    <!-- @COMPONENT: AboutPage -->
+    <div id="about" class="page">
+        <section class="pt-24 pb-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Mission Statement -->
+                <div class="text-center mb-20">
+                    <h1 class="font-manrope font-bold text-4xl md:text-6xl mb-8 gradient-text">About DreamMachine AI</h1>
+                    <div class="max-w-4xl mx-auto">
+                        <h2 class="font-manrope font-semibold text-2xl md:text-3xl mb-6">Accelerating Creative Production with AI-Driven Visualization</h2>
+                        <p class="text-xl text-muted-foreground leading-relaxed">
+                            We believe that every great story deserves to be visualized beautifully. DreamMachine AI bridges the gap between written scripts and visual storytelling, empowering creators to bring their narratives to life faster than ever before.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Company Story -->
+                <div class="grid lg:grid-cols-2 gap-16 items-center mb-20">
+                    <div class="animate-slide-up">
+                        <h3 class="font-manrope font-bold text-3xl mb-6">Our Story</h3>
+                        <div class="space-y-4 text-lg text-muted-foreground">
+                            <p>
+                                Founded in 2023 by a team of filmmakers, AI researchers, and creative technologists, DreamMachine AI was born from a simple frustration: the time-consuming process of translating scripts into visual concepts.
+                            </p>
+                            <p>
+                                Our founders spent countless hours in pre-production, manually creating storyboards and animatics. They envisioned a world where artificial intelligence could understand narrative context and generate professional-quality visual representations in minutes, not weeks.
+                            </p>
+                            <p>
+                                Today, we're proud to serve thousands of creators worldwide, from independent filmmakers to major studios, helping them accelerate their creative workflows and focus on what matters most: telling great stories.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="animate-scale-in">
+                        <!-- Modern creative studio workspace with storyboards and digital screens -->
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Creative studio workspace" class="rounded-xl shadow-2xl" />
+                    </div>
+                </div>
+
+                <!-- Team Section -->
+                <div class="mb-20">
+                    <h3 class="font-manrope font-bold text-3xl mb-12 text-center">Meet Our Team</h3>
+                    
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <!-- Team Member 1 -->
+                        <div class="text-center animate-slide-up staggered-animation" style="--delay: 1;">
+                            <div class="relative mb-6">
+                                <!-- Professional headshot of a confident female CEO with short dark hair -->
+                                <img src="https://pixabay.com/get/g6cab7346b62548ac5e43ed0b243c062abcb3f25be6d61dbe7635c9e7ae7a09bbca899708915defc8d7f1b9786055be8011e9065b311f1b8f58024a39e5c0fa54_1280.jpg" alt="Sarah Chen, CEO" class="w-32 h-32 rounded-full mx-auto object-cover" />
+                                <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-accent/20 to-primary/20"></div>
+                            </div>
+                            <h4 class="font-manrope font-semibold text-xl mb-2">Sarah Chen</h4>
+                            <p class="text-accent mb-3">CEO & Co-Founder</p>
+                            <p class="text-sm text-muted-foreground">Former Pixar storyboard artist with 10+ years in animation and a passion for AI-driven creativity.</p>
+                        </div>
+
+                        <!-- Team Member 2 -->
+                        <div class="text-center animate-slide-up staggered-animation" style="--delay: 2;">
+                            <div class="relative mb-6">
+                                <!-- Professional headshot of a male CTO with glasses and beard -->
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Marcus Rodriguez, CTO" class="w-32 h-32 rounded-full mx-auto object-cover" />
+                                <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-accent/20 to-primary/20"></div>
+                            </div>
+                            <h4 class="font-manrope font-semibold text-xl mb-2">Marcus Rodriguez</h4>
+                            <p class="text-accent mb-3">CTO & Co-Founder</p>
+                            <p class="text-sm text-muted-foreground">Former Google AI researcher specializing in computer vision and natural language processing.</p>
+                        </div>
+
+                        <!-- Team Member 3 -->
+                        <div class="text-center animate-slide-up staggered-animation" style="--delay: 3;">
+                            <div class="relative mb-6">
+                                <!-- Professional headshot of a female creative director with long blonde hair -->
+                                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="Emma Thompson, Creative Director" class="w-32 h-32 rounded-full mx-auto object-cover" />
+                                <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-accent/20 to-primary/20"></div>
+                            </div>
+                            <h4 class="font-manrope font-semibold text-xl mb-2">Emma Thompson</h4>
+                            <p class="text-accent mb-3">Creative Director</p>
+                            <p class="text-sm text-muted-foreground">Award-winning visual storyteller and former Netflix content creator with expertise in cinematic design.</p>
+                        </div>
+
+                        <!-- Team Member 4 -->
+                        <div class="text-center animate-slide-up staggered-animation" style="--delay: 4;">
+                            <div class="relative mb-6">
+                                <!-- Professional headshot of a male engineering lead with dark hair and friendly smile -->
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=400" alt="David Kim, Lead Engineer" class="w-32 h-32 rounded-full mx-auto object-cover" />
+                                <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-accent/20 to-primary/20"></div>
+                            </div>
+                            <h4 class="font-manrope font-semibold text-xl mb-2">David Kim</h4>
+                            <p class="text-accent mb-3">Lead Engineer</p>
+                            <p class="text-sm text-muted-foreground">Full-stack engineer with experience at Tesla and SpaceX, specializing in scalable AI systems.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advisors Section -->
+                <div class="mb-20">
+                    <h3 class="font-manrope font-bold text-3xl mb-12 text-center">Our Advisors</h3>
+                    
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <!-- Advisor 1 -->
+                        <div class="glass-card rounded-xl p-6 text-center animate-scale-in staggered-animation" style="--delay: 5;">
+                            <div class="relative mb-6">
+                                <!-- Distinguished older male film industry executive with silver hair -->
+                                <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300" alt="Robert Wilson, Film Industry Advisor" class="w-24 h-24 rounded-full mx-auto object-cover" />
+                            </div>
+                            <h4 class="font-manrope font-semibold text-lg mb-2">Robert Wilson</h4>
+                            <p class="text-accent mb-3">Former Disney VP of Animation</p>
+                            <p class="text-sm text-muted-foreground">35+ years in animation, oversaw production of multiple Oscar-winning films.</p>
+                        </div>
+
+                        <!-- Advisor 2 -->
+                        <div class="glass-card rounded-xl p-6 text-center animate-scale-in staggered-animation" style="--delay: 6;">
+                            <div class="relative mb-6">
+                                <!-- Professional female tech industry leader with short hair -->
+                                <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300" alt="Dr. Lisa Zhang, AI Advisor" class="w-24 h-24 rounded-full mx-auto object-cover" />
+                            </div>
+                            <h4 class="font-manrope font-semibold text-lg mb-2">Dr. Lisa Zhang</h4>
+                            <p class="text-accent mb-3">AI Ethics Researcher, Stanford</p>
+                            <p class="text-sm text-muted-foreground">Leading expert in responsible AI development and creative applications.</p>
+                        </div>
+
+                        <!-- Advisor 3 -->
+                        <div class="glass-card rounded-xl p-6 text-center animate-scale-in staggered-animation" style="--delay: 7;">
+                            <div class="relative mb-6">
+                                <!-- Successful male venture capitalist with professional attire -->
+                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300" alt="Michael Garcia, Business Advisor" class="w-24 h-24 rounded-full mx-auto object-cover" />
+                            </div>
+                            <h4 class="font-manrope font-semibold text-lg mb-2">Michael Garcia</h4>
+                            <p class="text-accent mb-3">Partner, Andreessen Horowitz</p>
+                            <p class="text-sm text-muted-foreground">Investor in creative technology companies and entertainment platforms.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Section -->
+                <div class="grid lg:grid-cols-2 gap-16">
+                    <!-- Contact Form -->
+                    <div class="animate-slide-up">
+                        <h3 class="font-manrope font-bold text-3xl mb-8">Get In Touch</h3>
+                        
+                        <form class="space-y-6" data-mock="true">
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">First Name</label>
+                                    <input type="text" class="w-full px-4 py-3 bg-input border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent" placeholder="John" />
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Last Name</label>
+                                    <input type="text" class="w-full px-4 py-3 bg-input border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent" placeholder="Doe" />
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Email</label>
+                                <input type="email" class="w-full px-4 py-3 bg-input border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent" placeholder="john@example.com" />
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Subject</label>
+                                <select class="w-full px-4 py-3 bg-input border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent">
+                                    <option>General Inquiry</option>
+                                    <option>Partnership</option>
+                                    <option>Support</option>
+                                    <option>Media & Press</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Message</label>
+                                <textarea rows="5" class="w-full px-4 py-3 bg-input border border-border rounded-lg focus:ring-2 focus:ring-ring focus:border-transparent" placeholder="Tell us about your project or inquiry..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full py-3 bg-accent text-accent-foreground rounded-lg font-semibold hover:scale-105 transition-all duration-300 neon-glow">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Contact Info & Chatbot -->
+                    <div class="animate-scale-in">
+                        <div class="glass-card rounded-xl p-8 mb-8">
+                            <h4 class="font-manrope font-semibold text-xl mb-6">Contact Information</h4>
+                            
+                            <div class="space-y-6">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-accent rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-envelope text-accent-foreground"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Email</p>
+                                        <p class="text-muted-foreground">hello@dreammachine-ai.com</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-accent rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-phone text-accent-foreground"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Phone</p>
+                                        <p class="text-muted-foreground">+1 (555) 123-4567</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-accent rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-map-marker-alt text-accent-foreground"></i>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Office</p>
+                                        <p class="text-muted-foreground">123 Innovation Drive, San Francisco, CA 94107</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chatbot Placeholder -->
+                        <div class="glass-card rounded-xl p-8">
+                            <div class="flex items-center justify-between mb-4">
+                                <h4 class="font-manrope font-semibold text-lg">AI Assistant</h4>
+                                <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                            </div>
+                            
+                            <div class="bg-secondary rounded-lg p-4 mb-4">
+                                <div class="flex items-start space-x-3">
+                                    <div class="w-8 h-8 bg-accent rounded-full flex items-center justify-center flex-shrink-0">
+                                        <i class="fas fa-robot text-accent-foreground text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm">Hi! I'm here to help answer any questions about DreamMachine AI. How can I assist you today?</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex space-x-2">
+                                <input type="text" placeholder="Type your question..." class="flex-1 px-3 py-2 bg-input border border-border rounded-lg text-sm" />
+                                <button class="px-4 py-2 bg-accent text-accent-foreground rounded-lg text-sm hover:scale-105 transition-all duration-300">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Demo Scheduler -->
+                        <div class="glass-card rounded-xl p-8 mt-8">
+                            <h4 class="font-manrope font-semibold text-lg mb-4">Schedule a Demo</h4>
+                            <p class="text-muted-foreground mb-6">See DreamMachine AI in action with a personalized demo for your team.</p>
+                            <button class="w-full py-3 border border-border rounded-lg font-semibold hover:bg-secondary transition-all duration-300">
+                                Book Demo Call
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <!-- @END_COMPONENT: AboutPage -->
+
+    <!-- @COMPONENT: Footer -->
+    <footer class="bg-primary py-16 border-t border-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <!-- Company Info -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-8 h-8 bg-accent rounded-lg flex items-center justify-center">
+                            <i class="fas fa-brain text-accent-foreground text-lg"></i>
+                        </div>
+                        <span class="font-manrope font-bold text-xl gradient-text">DreamMachine AI</span>
+                    </div>
+                    <p class="text-muted-foreground mb-6 max-w-md">
+                        Transforming scripts into visual storyboards with the power of artificial intelligence. Accelerate your creative workflow and bring your stories to life.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center hover:bg-accent transition-colors">
+                            <i class="fab fa-twitter text-foreground"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center hover:bg-accent transition-colors">
+                            <i class="fab fa-linkedin text-foreground"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center hover:bg-accent transition-colors">
+                            <i class="fab fa-youtube text-foreground"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-secondary rounded-lg flex items-center justify-center hover:bg-accent transition-colors">
+                            <i class="fab fa-github text-foreground"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product Links -->
+                <div>
+                    <h3 class="font-manrope font-semibold text-lg mb-4">Product</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-muted-foreground hover:text-accent transition-colors">Features</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-accent transition-colors">Pricing</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-accent transition-colors">API</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-accent transition-colors">Integrations</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-accent transition-colors">Changelog</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company Links -->
+                <div>
+                    <h3 class="font-manrope font-semibold text-lg mb-4">Company</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-muted-foreground hover:text-accent transition-colors">About</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-accent transition-colors">Blog</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-accent transition-colors">Careers</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-accent transition-colors">Press</a></li>
+                        <li><a href="#" class="text-muted-foreground hover:text-accent transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-border pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-muted-foreground text-sm mb-4 md:mb-0">
+                    © 2024 DreamMachine AI. All rights reserved.
+                </p>
+                <div class="flex space-x-6 text-sm">
+                    <a href="#" class="text-muted-foreground hover:text-accent transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-muted-foreground hover:text-accent transition-colors">Terms of Service</a>
+                    <a href="#" class="text-muted-foreground hover:text-accent transition-colors">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        // Navigation functionality
+        (function() {
+            const navItems = document.querySelectorAll('.nav-item');
+            const pages = document.querySelectorAll('.page');
+            
+            function showPage(pageId) {
+                // Hide all pages
+                pages.forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show selected page
+                const targetPage = document.getElementById(pageId);
+                if (targetPage) {
+                    targetPage.classList.add('active');
+                }
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }
+            
+            // Add click event listeners to navigation items
+            navItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = item.getAttribute('data-page');
+                    showPage(pageId);
+                    
+                    // Update active nav state
+                    navItems.forEach(nav => nav.classList.remove('text-accent'));
+                    item.classList.add('text-accent');
+                });
+            });
+            
+            // Initialize with home page
+            showPage('home');
+            navItems[0].classList.add('text-accent');
+        })();
+
+        // Typing animation for script demo
+        (function() {
+            const typingElement = document.querySelector('.typing-animation');
+            if (typingElement) {
+                const text = 'The camera follows her movement...';
+                let index = 0;
+                
+                function typeText() {
+                    if (index < text.length) {
+                        typingElement.textContent = text.slice(0, index + 1);
+                        index++;
+                        setTimeout(typeText, 100);
+                    }
+                }
+                
+                setTimeout(typeText, 2000);
+            }
+        })();
+
+        // Intersection Observer for animations
+        (function() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animationPlayState = 'running';
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            // Observe all animated elements
+            document.querySelectorAll('[class*="animate-"]').forEach(el => {
+                el.style.animationPlayState = 'paused';
+                observer.observe(el);
+            });
+        })();
+
+        // Smooth hover effects for cards
+        (function() {
+            const cards = document.querySelectorAll('.glass-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-5px)';
+                    card.style.transition = 'transform 0.3s ease';
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0)';
+                });
+            });
+        })();
+
+        // Progress animation for How It Works page
+        (function() {
+            const progressLine = document.getElementById('progress-line');
+            if (progressLine) {
+                const steps = document.querySelectorAll('[class*="animate-slide-up"]');
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const stepIndex = Array.from(steps).indexOf(entry.target);
+                            const progress = ((stepIndex + 1) / steps.length) * 100;
+                            progressLine.style.height = `${progress}%`;
+                        }
+                    });
+                }, { threshold: 0.5 });
+
+                steps.forEach(step => observer.observe(step));
+            }
+        })();
+
+        // TODO: Implement business logic for:
+        // - Form submissions and validation
+        // - API calls for script processing
+        // - User authentication and account management
+        // - Payment processing for subscriptions
+        // - File upload and script parsing
+        // - Real-time collaboration features
+        // - Export functionality for different formats
+        // - Progress tracking for AI processing
+        // - Chat bot integration and responses
+        // - Demo scheduling system
+    </script>
+</body>
+</html>

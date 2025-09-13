@@ -71,7 +71,7 @@ export default function PricingCard({
         ))}
       </ul>
 
-      <AnimatedButton
+      <a href="/about"><AnimatedButton
         variant={buttonVariant}
         className={cn(
           "w-full py-3",
@@ -80,7 +80,7 @@ export default function PricingCard({
         data-testid={`button-${title.toLowerCase().replace(/\s+/g, '-')}`}
       >
         {buttonText}
-      </AnimatedButton>
+      </AnimatedButton></a>
     </motion.div>
   );
 }

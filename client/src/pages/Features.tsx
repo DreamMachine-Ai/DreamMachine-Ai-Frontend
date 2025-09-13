@@ -1,42 +1,42 @@
 import { motion } from "framer-motion";
-import { Brain, Play, Palette, Download, Users, History } from "lucide-react";
+// import { Brain, Play, Palette, Download, Users, History } from "lucide-react";
 import FeatureCard from "@/components/FeatureCard";
 import AnimatedButton from "@/components/AnimatedButton";
 
 export default function Features() {
   const features = [
     {
-      icon: Brain,
+      icon: "/images/features icon.png",
       title: "AI-Powered Script-to-Storyboard Conversion",
       description: "Advanced AI analyzes your script's narrative structure, character actions, and visual elements to generate accurate storyboard representations.",
       features: ["Natural language processing", "Character recognition", "Scene analysis"]
     },
     {
-      icon: Play,
+      icon: "/images/features icon (2).png",
       title: "Rough Animation Generation",
       description: "Create basic animated previews to visualize camera movements, character actions, and scene transitions before full production.",
       features: ["Camera movement simulation", "Character animation", "Transition effects"]
     },
     {
-      icon: Palette,
+      icon: "/images/features icon (3).png",
       title: "Multiple Art Styles & Visual Templates",
       description: "Choose from various artistic styles and templates to match your project's aesthetic and creative vision.",
       features: ["Sketch style", "Comic book style", "Cinematic style"]
     },
     {
-      icon: Download,
+      icon: "/images/features icon (4).png",
       title: "Export Options (PDF, GIF, MP4)",
       description: "Export your storyboards in multiple formats for different use cases and sharing preferences.",
       features: ["High-resolution PDF", "Animated GIF", "MP4 video"]
     },
     {
-      icon: Users,
+      icon: "/images/features icon (5).png",
       title: "Collaboration & Team Review Tools",
       description: "Work seamlessly with your team through built-in collaboration features and review workflows.",
       features: ["Real-time collaboration", "Comment system", "Version control"]
     },
     {
-      icon: History,
+      icon: "/images/features icon (6).png",
       title: "Script Editing & Version History",
       description: "Built-in script editor with version control to track changes and maintain project history.",
       features: ["Script editor", "Version tracking", "Change history"]
@@ -82,18 +82,18 @@ export default function Features() {
             transition={{ duration: 0.6 }}
             className="text-center mt-20"
           >
-            <div className="glass-card rounded-xl p-12 max-w-4xl mx-auto">
+            <div className="glass-card rounded-xl p-12 max-w-4xl mx-auto"style={{ backgroundImage: "url('./images/ready to transform you script.png')" }}>
               <h2 className="font-manrope font-bold text-3xl mb-6">Ready to Transform Your Scripts?</h2>
               <p className="text-xl text-muted-foreground mb-8">
                 Join thousands of creators who are already using AI to bring their stories to life.
               </p>
-              <AnimatedButton
+               <a href="https://app.dreammachine-ai.com/"><AnimatedButton
                 variant="accent"
                 className="px-8 py-4 text-lg neon-glow"
                 data-testid="button-start-creating"
               >
                 Start Creating Now
-              </AnimatedButton>
+              </AnimatedButton> </a>
             </div>
           </motion.div>
         </div>
